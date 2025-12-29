@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李建欣的個人生涯規劃網頁</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #FFF9FB; 
+            --card-bg: #FFFFFF;
+            --primary: #83D0D9;  
+            --secondary: #FFB7C5; 
+            --accent: #A8E6CF;    
+            --text-main: #333333; 
+            --title-dark: #2A5A61; 
+            --link-color: #7986CB;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 20px; 
+            line-height: 1.8;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .main-container {
+            max-width: 1000px; /* 稍微加寬容器以利並排 */
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--card-bg);
+            border-radius: 40px;
+            border: 5px dashed var(--primary);
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(131, 208, 217, 0.2);
+        }
+
+        header h1 {
+            color: var(--title-dark);
+            font-size: 3rem;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            box-shadow: 4px 4px 0px var(--title-dark);
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 35px;
+            margin-bottom: 50px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 2px solid #F0F0F0;
+        }
+
+        /* 調整特質網格：確保並排 */
+        .trait-grid {
+            display: flex; /* 改用 Flexbox 確保強行並排 */
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .trait-item {
+            flex: 1; /* 每個框框平分寬度 */
+            padding: 30px 20px;
+            border-radius: 25px;
+            text-align: center;
+            border-bottom: 8px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 手機版自動改為堆疊 */
+        @media (max-width: 768px) {
+            .trait-grid {
+                flex-direction: column;
+            }
+        }
+
+        .pink-bg { background: #FFF0F3; border-color: var(--secondary); }
+        .blue-bg { background: #E0F7FA; border-color: var(--primary); }
+        .green-bg { background: #F1F8E9; border-color: var(--accent); }
+
+        .trait-item i { font-size: 3rem; margin-bottom: 20px; display: block; }
+        .trait-item b { font-size: 1.5rem; color: var(--title-dark); display: block; margin-bottom: 12px; }
+        .trait-item p { font-size: 1rem; margin: 0; }
+
+        .plan-box { margin-bottom: 30px; }
+
+        .plan-label {
+            background: var(--secondary);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 12px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .plan-box ul { margin: 0; padding-left: 30px; list-style: none; }
+        .plan-box li { position: relative; margin-bottom: 15px; }
+        .plan-box li::before { content: "✦"; color: var(--primary); position: absolute; left: -25px; font-weight: bold; }
+
+        .highlight-zone {
+            background: #F0F4FF;
+            border: 4px solid #A2B2FC;
+            border-radius: 30px;
+            padding: 35px;
+        }
+
+        .step-pill {
+            background: #A2B2FC;
+            color: white;
+            padding: 4px 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .links-container {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #A2B2FC;
+        }
+
+        .link-item {
+            display: block;
+            background: white;
+            margin-bottom: 10px;
+            padding: 12px 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: var(--link-color);
+            font-weight: 700;
+            border: 2px solid #E0E4FF;
+            transition: all 0.3s ease;
+        }
+
+        .link-item:hover {
+            background: #E0E4FF;
+            transform: translateX(10px);
+        }
+
+        .hour-badge {
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .eng-tag {
+            color: #5C6BC0;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+
+    <header>
+        <h1>個人生涯規劃書</h1>
+        <p>李建欣 (1144034)</p>
+    </header>
+
+    <section>
+        <div class="section-tag"><i class="fas fa-heart"></i> 我的優勢特質</div>
+        <div class="trait-grid">
+            <div class="trait-item blue-bg">
+                <i class="fas fa-eye" style="color: var(--primary);"></i>
+                <b>有同理心</b>
+                <p>敏銳觀察情緒，主動關心並給予安慰。</p>
+            </div>
+            <div class="trait-item pink-bg">
+                <i class="fas fa-book" style="color: var(--secondary);"></i>
+                <b>願意學習</b>
+                <p>緊跟醫療技術與照護知識的更新步伐。</p>
+            </div>
+            <div class="trait-item green-bg">
+                <i class="fas fa-anchor" style="color: var(--accent);"></i>
+                <b>性格沉穩</b>
+                <p>面對困難時能理性思考，保持冷靜不慌張。</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-tag"><i class="fas fa-graduation-cap"></i> 國內階段規劃</div>
+        
+        <div class="plan-box">
+            <span class="plan-label">在學期間</span>
+            <ul>
+                <li><b>學業進階：</b>課後勤加複習，朝更高的分數挑戰。</li>
+                <li><b>英文強化：</b>畢業前考取多益藍色證書為首要目標。</li>
+            </ul>
+        </div>
+
+        <div class="plan-box">
+            <span class="plan-label">護理國考</span>
+            <ul>
+                <li><b>專業養成：</b>主動學習，確保通過考試取得執業證照。</li>
+                <li><b>實習時數：</b>認真參與實習，嚴禁請假導致時數不足。</li>
+            </ul>
+        </div>
+
+        <div class="plan-box highlight-zone" style="border-color: var(--accent);">
+            <span class="plan-label" style="background: var(--accent);">國考報考資格補充：正確實習時數</span>
+            <ul style="margin-top: 10px;">
+                <li><b>核心學歷：</b>護理、護理助產系科畢業並領有畢業證書。</li>
+                <li><b>臨床實習細項：</b>
+                    <ul>
+                        <li>基本護理學實習 <span class="hour-badge">60 小時</span></li>
+                        <li>內外科護理學實習 <span class="hour-badge">240 小時</span>（內、外科各120小時）</li>
+                        <li>產科護理學實習 <span class="hour-badge">120 小時</span></li>
+                        <li>兒科護理學實習 <span class="hour-badge">120 小時</span></li>
+                        <li>精神衛生護理學實習 <span class="hour-badge">120 小時</span></li>
+                        <li>社區衛生護理學實習 <span class="hour-badge">120 小時</span></li>
+                        <li><b>綜合實習：</b>各科成績及格，總時數需達 <b>1,016 小時</b> 以上。</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="plan-box" style="margin-top: 40px;">
+            <span class="plan-label">醫院工作</span>
+            <ul>
+                <li><b>職涯選擇：</b>首選大夜班提高薪資，並積極調理作息。</li>
+                <li><b>急診挑戰：</b>訓練反應能力，在緊急狀況下冷靜思考。</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-tag" style="background: #7986CB;"><i class="fas fa-plane-departure"></i> 國際發展：澳洲 RN 之路</div>
+        <div class="highlight-zone">
+            <p><span class="step-pill">1</span> <b>執業註冊 (<span class="eng-tag">NMBA/AHPRA</span> 澳洲護理協會/醫事執業管理局)</b></p>
+            <ul>
+                <li><b>學歷：</b>護理學士學位及完整臨床實習證明。</li>
+                <li><b>語文：</b><span class="eng-tag">IELTS</span> (雅思國際英語測試) 7.0 或 <span class="eng-tag">OET</span> (職業英語測試) 單項 B 以上高標。</li>
+                <li><b>評估：</b>視資格參加 <span class="eng-tag">OBA</span> (成果導向評估)，包含 <span class="eng-tag">NCLEX</span> (護理師國家考試理論筆試) 與 <span class="eng-tag">OSCE</span> (臨床客觀結構化臨床考試)。</li>
+            </ul>
+
+            <p style="margin-top:30px;"><span class="step-pill">2</span> <b>簽證與移民</b></p>
+            <ul>
+                <li>透過<b>「雇主擔保」</b>或<b>「技術移民」</b>路徑獲得合法工作權。</li>
+            </ul>
+
+            <div class="links-container">
+                <p style="font-weight: bold; color: var(--title-dark); margin-bottom: 15px;">🔗 相關資訊連結：</p>
+                <a href="https://pmm.zct.com.tw/seat/" target="_blank" class="link-item">
+                    <i class="fas fa-book-medical"></i> 護理單字練習
+                </a>
+                <a href="https://www.oneuedu.com/zh-TW/news/13018" target="_blank" class="link-item">
+                    <i class="fas fa-info-circle"></i> 澳洲護理師移民與註冊詳細指南
+                </a>
+                <a href="https://oet.com" target="_blank" class="link-item">
+                    <i class="fas fa-notes-medical"></i> <span class="eng-tag">OET</span> 醫療職業英文考試官網
+                </a>
+                <a href="https://www.britishcouncil.org.tw/exam/ielts/dates-fees-locations?utm_source=google&utm_medium=cpc&utm_campaign=exams-all-all-ea-tw-tw-generic&utm_term=ad2&utm_content=generic-ielts-kw&gad_source=1&gad_campaignid=21747119989&gbraid=0AAAAA9oPYzVY4bxxkk-FDVqW9YoyiyHK5&gclid=Cj0KCQiA6sjKBhCSARIsAJvYcpMTlJw1OFZrb3vpC9zCLLzVvUq1I6zoE0uMq63qiE5akZb12VgLOm4aAk2uEALw_wcB" target="_blank" class="link-item">
+                    <i class="fas fa-language"></i> <span class="eng-tag">IELTS</span> 雅思考試報名與地點 (British Council)
+                </a>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
